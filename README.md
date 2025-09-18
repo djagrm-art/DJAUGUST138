@@ -44,7 +44,16 @@ async function sendMessage() {
   messages.push({ sender: "you", text: input.value });
   renderMessages();
 
-  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+  const res = await fetch("import OpenAI from "openai";
+const client = new OpenAI();
+
+const response = await client.responses.create({
+  model: "gpt-5",
+  input: "Write a short bedtime story about a unicorn.",
+});
+
+console.log(response.output_text);
+", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
